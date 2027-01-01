@@ -1040,3 +1040,19 @@ html[data-fs="l"] .cl-title { font-size: 15px; }
    但浏览器默认会画一个蓝色焦点框，第一次加载看起来像「框住标题」。去掉这个非交互标题的框。 */
 h1[tabindex="-1"]:focus,
 h1[tabindex="-1"]:focus-visible { outline: none; }
+
+/* 2027-01-01：列表内容照旧版排法（标题 → [演出] 场地 ■ 类型 → 简介），
+   但不显示来源；去掉灰色分隔线和红色「睇詳情 →」，靠留白/位置分项。 */
+.show + .show, .show:hover + .show { border-top: 0 !important; }
+.listing-foot { border-top: 0; }
+.show .title { margin-top: 0; }
+.show-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 7px; font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); }
+.show-meta .kind { display: inline-flex; align-items: center; font-size: 10px; line-height: 1.5; letter-spacing: .12em; padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-3); white-space: nowrap; }
+.show-meta .kind.k-show { color: var(--red); border-color: rgba(140, 58, 46, .35); }
+.show-meta .kind.k-ex { color: var(--blue); border-color: rgba(44, 74, 107, .35); }
+.show-meta .meta-venue { color: var(--ink-2); }
+.show-meta .tag { font-size: 11px; }
+.show-meta .listen { margin-left: auto; }
+.show-meta .run-tag { margin-left: 0; }
+.show-meta .lead-label { margin-left: 0; }
+.show-desc { margin: 8px 0 0; font-family: var(--sans); font-size: 13.5px; line-height: 1.85; color: var(--ink-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 62ch; }

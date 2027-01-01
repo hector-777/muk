@@ -290,12 +290,15 @@
       return '<li class="show' + (dayStart ? ' day-start' : ' day-cont') + (isLead ? ' lead' : '') + (animate && !isReduced() ? ' enter' : '') + '" data-id="' + e.id + '" data-day="' + esc(day) + '">' +
         '<div class="date"><span class="d1">' + esc(md(e.d)) + '</span>' + d2 + (e.time ? '<span class="d3">' + esc(e.time) + '</span>' : '') + '</div>' +
         '<div class="body">' +
-          '<div class="toprow"><span class="tag ' + tagClass(e.type) + '"><i></i>' + esc(e.type || '節目') + '</span>' +
-            (ongoing ? '<span class="run-tag">上演中</span>' : '') +
-            (isLead ? '<span class="lead-label">' + (isExpo(e) ? '下一個開幕' : '下一個開演') + '</span>' : '') + listenHTML(e, playing) +
-          '</div>' +
           '<h3 class="title">' + title + '</h3>' +
-          '<div class="footrow"><span class="venue">' + esc(e.venue || '場地待定') + '</span><button type="button" class="watch" data-detail="' + e.id + '">睇詳情 →</button></div>' +
+          '<div class="show-meta"><span class="kind ' + (isExpo(e) ? 'k-ex' : 'k-show') + '">' + (isExpo(e) ? '展覽' : '演出') + '</span>' +
+            '<span class="meta-venue">' + esc(e.venue || '場地待定') + '</span>' +
+            '<span class="tag ' + tagClass(e.type) + '"><i></i>' + esc(e.type || '節目') + '</span>' +
+            (ongoing ? '<span class="run-tag">上演中</span>' : '') +
+            (isLead ? '<span class="lead-label">' + (isExpo(e) ? '下一個開幕' : '下一個開演') + '</span>' : '') +
+            listenHTML(e, playing) +
+          '</div>' +
+          ((e.desc || '').trim() ? '<p class="show-desc">' + esc(e.desc.trim()) + '</p>' : '') +
         '</div>' +
       '</li>';
     }).join('');
