@@ -22,7 +22,6 @@
     mplus: 'M+', hkmoa: '香港藝術館', heritage: '香港文化博物館', artmate: 'art-mate',
   };
   const TYPES = ['全部', '音樂劇', '話劇', '舞蹈', '音樂會', '戲曲', '電影', '展覽', '其他'];
-  const NARROW_TYPES = ['全部', '演出', '展覽'];
   // 「今個週末」跟 TODAY 計（星期六、日）；不再寫死某一週。
   const WEEKEND = (() => {
     const f = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -243,12 +242,12 @@
     return p.join(' · ');
   }
   const isAnyFilter = () => state.type !== '全部' || state.weekend || !!state.from || !!state.to || state.days.length > 0 || !!state.place.trim() || !!state.tFrom || !!state.tTo;
-  function activeType() { return state.narrow && NARROW_TYPES.indexOf(state.type) < 0 ? '演出' : state.type; }
+  function activeType() { return state.type; }
   const unit = () => (activeType() === '展覽' ? '檔' : '場');
 
   // ---------- 類別 tabs ----------
   function renderTabs(counts) {
-    const tabs = state.narrow ? NARROW_TYPES : TYPES;
+    const tabs = TYPES;
     const active = activeType();
     $('typeTabs').innerHTML = tabs.map((t) => {
       const on = t === active;
@@ -937,11 +936,7 @@
     rz = setTimeout(() => {
       const n = window.innerWidth < 1280, mob = isMobile();
       if (mob) { state.manualIndex = false; }
-      if (n !== state.narrow) {
-        if (n && NARROW_TYPES.indexOf(state.type) < 0) state.type = '演出';
-        else if (!n && state.type === '演出') state.type = '全部';
-        state.narrow = n;
-      }
+      if (n !== state.narrow) state.narrow = n;
       syncIndexToggle();
       refresh(false);
     }, 160);

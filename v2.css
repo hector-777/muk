@@ -1056,3 +1056,13 @@ h1[tabindex="-1"]:focus-visible { outline: none; }
 .show-meta .run-tag { margin-left: 0; }
 .show-meta .lead-label { margin-left: 0; }
 .show-desc { margin: 8px 0 0; font-family: var(--sans); font-size: 13.5px; line-height: 1.85; color: var(--ink-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 62ch; }
+
+/* 2027-01-01：所有宽度都显示全部九类；窄屏自动换行，不再收成「全部／演出／展覽」 */
+@media (max-width: 1279px) {
+  .indexbar-inner { flex-wrap: wrap; row-gap: 0; }
+  .tabs { flex: 1 1 100%; flex-wrap: wrap; column-gap: 14px; row-gap: 0; }
+  .index-right { flex: 1 1 100%; justify-content: flex-end; padding-bottom: 4px; }
+}
+
+/* 2027-01-01：日历索引／月历里每个日期下面嘅红点去掉（靠日期本身同墨色格已经够） */
+.mg-cell.has::after, .mg-cell.is-reading::after { display: none !important; content: none; }
