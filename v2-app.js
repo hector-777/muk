@@ -104,12 +104,12 @@
   const state = {
     month: (q.get('month') && MONTHS[q.get('month')]) ? q.get('month') : startMonth,
     type: '全部', weekend: false, from: '', to: '', days: [], place: '', tFrom: '', tTo: '',
-    fs: 'm', sfxOn: false, playingId: null, detailId: null, flipping: false,
+    fs: 's', sfxOn: false, playingId: null, detailId: null, flipping: false,
     manualIndex: false, mobileGrid: false, filterOpen: false, currentDay: null,
     narrow: window.innerWidth < 1280,
   };
   try { state.sfxOn = localStorage.getItem('muk_sound') === '1'; } catch (e) {}
-  try { const f = localStorage.getItem('muk_fs'); if (f === 's' || f === 'm' || f === 'l') state.fs = f; } catch (e) {}
+  try { const f = localStorage.getItem('muk_fs2'); if (f === 's' || f === 'm' || f === 'l') state.fs = f; } catch (e) {}
   if (q.get('sound') === '1') state.sfxOn = true;
   let VIEW = null;
   let GRID = { cells: {}, dayKeys: [], days: {} };
@@ -628,7 +628,7 @@
   function setFont(v) {
     if (v !== 's' && v !== 'm' && v !== 'l') return;
     state.fs = v; applyFont();
-    try { localStorage.setItem('muk_fs', v); } catch (e) {}
+    try { localStorage.setItem('muk_fs2', v); } catch (e) {}
     requestAnimationFrame(() => { drawThread(false); if (railShown) updateCurrentByScroll(); });
   }
 
