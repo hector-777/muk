@@ -1,0 +1,163 @@
+/* ==========================================================================
+   《幕》MuK v2 — Opening overlay (pairs with opening.js, v3)
+   Full-viewport transparent canvas over the real page. One quiet affordance:
+   「跳過」 text, bottom-right (12px, 60% paper, 44px hit, fades in at 0.7s).
+   No captions, no sound chrome, no control bar (§3.7.8).
+   ========================================================================== */
+
+/* Anti-flash: add class="muk-opening-pending" on <html>; the page stays hidden
+   until the closed stage has painted. opening.js removes it on boot/finish.
+   Include a fallback timer in the page so a failed script never leaves the
+   page dark. */
+html.muk-opening-pending { background: #0b0807; }
+html.muk-opening-pending body { visibility: hidden; }
+
+/* Scroll lock while the opening runs. scrollbar-gutter keeps the page from
+   shifting sideways when the scrollbar disappears (keeps CLS ≈ 0). */
+html.muk-opening-active {
+  overflow: hidden !important;
+  scrollbar-gutter: stable;
+  /* Keep the reserved scrollbar gutter paper-coloured while the scrollbar is
+     hidden, so the full-bleed page has no dark strip during the hold.
+     Override --muk-paper if the site paper differs. */
+  background: var(--muk-paper, #FAF9F6);
+}
+html.muk-opening-active body { overflow: hidden !important; }
+
+.muk-opening {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 2147483000;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+  contain: layout style paint;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  will-change: opacity;
+}
+.muk-opening[hidden] { display: none; }
+
+/* Warm spill on the paper: sits UNDER the transparent canvas, so it only
+   shows where the curtain has opened. Its opacity is driven per frame by JS
+   (peaks with the gap, fades to 0 by the end of the hold). The curtain canvas
+   itself stays alpha 0 in the gap. */
+.muk-opening__spill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 58% 66% at 50% 46%, rgba(255, 178, 116, .32) 0%, rgba(255, 160, 96, .11) 46%, rgba(255, 150, 90, 0) 80%),
+    linear-gradient(to bottom, rgba(255, 190, 130, .08), rgba(255, 160, 96, 0) 62%);
+  will-change: opacity;
+}
+
+.muk-opening__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- the one quiet affordance ---------- */
+.muk-opening button {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: rgba(250, 246, 238, 0.6);
+  font-family: "Noto Sans HK", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  animation: muk-ui-in 0.4s cubic-bezier(0.23, 1, 0.32, 1) 0.7s forwards;
+  transition: color 0.24s ease, opacity 0.24s ease;
+  touch-action: manipulation;
+}
+@keyframes muk-ui-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.muk-opening__skip {
+  right: max(22px, env(safe-area-inset-right, 0px));
+}
+.muk-opening__sound {
+  left: max(22px, env(safe-area-inset-left, 0px));
+  letter-spacing: 0.16em;
+}
+.muk-opening__glyph { font-size: 11px; letter-spacing: 0.06em; opacity: 0.82; }
+.muk-opening__state { font-size: 9px; letter-spacing: 0.12em; opacity: 0.66; }
+
+.muk-opening button:hover { color: rgba(255, 248, 238, 0.94); }
+.muk-opening button:focus-visible {
+  outline: 1.5px solid rgba(250, 246, 238, 0.9);
+  outline-offset: 3px;
+  color: rgba(255, 248, 238, 0.96);
+}
+.muk-opening__sound.is-on { color: rgba(255, 206, 160, 0.86); }
+.muk-opening__sound.is-on .muk-opening__state { opacity: 0.95; }
+
+/* frozen QA stills: no real-time CSS animation; the skip text appears only
+   when the frozen timeline is past 0.7s (mirrors what a viewer would see). */
+.muk-opening.is-frozen button {
+  animation: none;
+  opacity: 1;
+  transition: none;
+}
+.muk-opening.is-quiet button { opacity: 0 !important; }
+
+/* release (hold → fade): the page is live; only opacity keeps fading */
+.muk-opening.is-releasing,
+.muk-opening.is-releasing button { pointer-events: none; }
+
+/* skip: 200ms fade, page immediately interactive */
+.muk-opening.is-skipping {
+  transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+.muk-opening.is-skipping .muk-opening__spill { transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+.muk-opening.is-skipping button { pointer-events: none; }
+
+/* fine-pointer: slightly more air */
+@media (min-width: 721px) {
+  .muk-opening__skip { right: max(34px, env(safe-area-inset-right, 0px)); bottom: max(22px, env(safe-area-inset-bottom, 0px)); }
+  .muk-opening__sound { left: max(34px, env(safe-area-inset-left, 0px)); bottom: max(22px, env(safe-area-inset-bottom, 0px)); }
+}
+
+/* touch: comfortable hit, slightly tighter corner */
+@media (hover: none), (max-width: 640px) {
+  .muk-opening__skip { right: max(10px, env(safe-area-inset-right, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px)); padding: 14px 14px; }
+  .muk-opening__sound { left: max(10px, env(safe-area-inset-left, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px)); padding: 14px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muk-opening button { animation: none; opacity: 1; transition: none; }
+  .muk-opening.is-skipping, .muk-opening.is-skipping .muk-opening__spill { transition: none; }
+}
