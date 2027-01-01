@@ -19,8 +19,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%238C3A2E'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23FAF9F6' font-family='serif'%3E幕%3C/text%3E%3C/svg%3E">
 <!-- 反白屏保險：開場 script 若載入失敗，2.6 秒後照出頁 -->
 <script>setTimeout(function () { document.documentElement.classList.remove('muk-opening-pending'); }, 2600);</script>
-<link rel="stylesheet" href="v2-opening.css?v=20270101d">
-<link rel="stylesheet" href="v2.css?v=20270101d">
+<link rel="stylesheet" href="v2-opening.css?v=20270101e">
+<link rel="stylesheet" href="v2.css?v=20270101e">
 </head>
 <body class="is-open">
 <a class="skip-link" href="#main">跳去節目</a>
@@ -59,7 +59,6 @@
         <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">篩選 <span class="ft-mark" id="filterMark">+</span></button>
         <span class="ft-sum" id="filterSummary"></span>
         <button type="button" class="ft-reset" id="filterResetTop" hidden>清除全部</button>
-        <span class="index-count" id="indexCount">全月 221 場</span>
       </div>
     </div>
 
@@ -122,16 +121,6 @@
             <span class="month-num" id="monthNum">12</span><span class="month-cn">月</span>
           </h1>
 
-          <p class="lede">今晚想睇 show，<br>但係唔知香港有咩好睇？</p>
-          <p class="note">把香港幾個場地和藝團的節目表，併成同一條時間軸。</p>
-
-          <div class="cover-stats" aria-label="本月數字">
-            <div class="stat"><b id="statPerf">54</b><span>場表演</span></div>
-            <div class="stat"><b id="statExpo">167</b><span>個展覽</span></div>
-            <div class="stat"><b id="statSrc">8</b><span>個來源</span></div>
-          </div>
-          <p class="cover-meta" id="coverMeta">221 個節目與展覽 · 資料更新 2026-12-28</p>
-
           <div class="controls">
             <button type="button" class="chkbtn" id="btnIndex" role="checkbox" aria-checked="false" aria-controls="companion">
               <span class="chk"><i></i></span><span id="btnIndexLabel">月曆索引</span>
@@ -191,8 +180,6 @@
       <section class="listing" id="listing" aria-label="節目">
         <div class="weekline">
           <span class="wk-dot"></span><span id="weekLabel">全月 · 12 月</span>
-          <span class="wk-note" id="listNote"></span>
-          <span class="wk-count" id="weekCount" role="status" aria-live="polite" aria-atomic="true">62 場</span>
         </div>
         <ol class="shows" id="shows"></ol>
         <div class="listing-foot">
@@ -268,9 +255,9 @@
   </aside>
 </div>
 
-<script src="data.js?v=20270101d"></script>
-<script src="v2-audio-peaks.js?v=20270101d"></script>
-<script src="v2-opening.js?v=20270101d"></script>
-<script src="v2-app.js?v=20270101d"></script>
+<script src="data.js?v=20270101e"></script>
+<script src="v2-audio-peaks.js?v=20270101e"></script>
+<script src="v2-opening.js?v=20270101e"></script>
+<script src="v2-app.js?v=20270101e"></script>
 </body>
 </html>

@@ -252,7 +252,7 @@
     const active = activeType();
     $('typeTabs').innerHTML = tabs.map((t) => {
       const on = t === active;
-      return '<button type="button" class="tab' + (on ? ' on' : '') + '" data-type="' + esc(t) + '" aria-pressed="' + on + '">' + esc(t) + '<span class="n">' + (counts[t] || 0) + '</span></button>';
+      return '<button type="button" class="tab' + (on ? ' on' : '') + '" data-type="' + esc(t) + '" aria-pressed="' + on + '">' + esc(t) + '</button>';
     }).join('');
   }
 
@@ -265,8 +265,6 @@
   function renderList(animate) {
     const { list, band } = VIEW;
     $('weekLabel').textContent = scopeLabel();
-    $('weekCount').textContent = list.length + ' ' + unit();
-    $('listNote').textContent = (activeType() === '全部' && band.length) ? '另有 ' + band.length + ' 檔展出中' : '';
     showsEl.innerHTML = '';
     if (!list.length) {
       const nk = MONTHS[state.month].next || MONTHS[state.month].prev;
@@ -512,10 +510,7 @@
     else if (q) base = MAPPED.filter((x) => !isPast(x));
     else base = monthEntries(state.month);
     base = base.filter((x) => !isPast(x));
-    const perf = base.filter((x) => !isExpo(x)).length, expo = base.filter(isExpo).length;
     const srcSet = new Set(base.map((x) => x.source).filter(Boolean));
-    $('statPerf').textContent = perf; $('statExpo').textContent = expo; $('statSrc').textContent = srcSet.size;
-    $('coverMeta').textContent = (r ? '範圍內 ' : q ? '搜尋範圍 ' : '') + base.length + ' 個節目與展覽 · 資料更新 ' + (CAL.updated || '');
     $('footSources').textContent = Array.from(srcSet).map((s) => SOURCES[s] || s).slice(0, 6).join('、') + (srcSet.size > 6 ? ' 等' : '');
     // 展出中（long-run，≥7 日，未完結；只有「全部」時顯示）
     const band = VIEW.band;
@@ -653,7 +648,7 @@
     const act = activeType(), counts = VIEW ? VIEW.counts : {}, total = counts[act] || 0;
     const r = rangeBounds();
     const short = r ? '日期範圍' : (state.place.trim() ? '搜尋' : (state.weekend ? '今個週末' : (act === '全部' ? '全月' : act)));
-    $('indexCount').textContent = short + ' ' + total + ' ' + (act === '展覽' ? '檔' : '場');
+    if ($('indexCount')) $('indexCount').textContent = short + ' ' + total + ' ' + (act === '展覽' ? '檔' : '場');
     document.querySelectorAll('#weekdayChips .wchip[data-days]').forEach((ch) => {
       const days = ch.dataset.days.split(',').map(Number);
       const on = days.length === 1 ? state.days.indexOf(days[0]) >= 0 : (days.length === state.days.length && days.every((d) => state.days.indexOf(d) >= 0));
