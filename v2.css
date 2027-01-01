@@ -1035,3 +1035,8 @@ html[data-fs="l"] .cl-title { font-size: 15px; }
 .d-also-label { color: var(--ink-3); }
 .d-also a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .d-also a:hover { color: var(--red-deep); }
+
+/* 2027-01-01：开场的 focusPage() 会把焦点移到 h1（tabindex=-1）方便读屏；
+   但浏览器默认会画一个蓝色焦点框，第一次加载看起来像「框住标题」。去掉这个非交互标题的框。 */
+h1[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus-visible { outline: none; }
