@@ -55,6 +55,7 @@
   const MAPPED = ITEMS.map((x, i) => ({
     id: i, idx: i, d: x.d, end: x.end || x.d, title: x.title || '', venue: x.venue || '', type: x.type || '',
     source: x.source || '', time: x.time || '', url: x.url || x.src_url || '', desc: x.desc || '', open: !!x.open,
+    sources: (x.sources && x.sources.length) ? x.sources : [{ source: x.source || '', url: x.url || x.src_url || '' }],
   }));
   const MONTH_KEYS = (() => {
     const set = new Set();
@@ -420,7 +421,17 @@
     $('dDesc').textContent = desc; $('dDesc').hidden = !desc;
     $('dVenue').textContent = e.venue || '場地待定';
     $('dTime').textContent = e.time || '—';
-    $('dSource').textContent = SOURCES[e.source] || e.source || '—';
+    const srcs = (e.sources || []).filter((s) => s && s.source);
+    const srcNames = srcs.map((s) => SOURCES[s.source] || s.source);
+    $('dSource').textContent = srcNames.length > 1 ? srcNames.join('、') + '（' + srcs.length + ' 個來源，已合併）' : (srcNames[0] || '—');
+    const alsoBox = $('dAlso');
+    if (alsoBox) {
+      const other = srcs.slice(1).filter((s) => s.url);
+      if (other.length) {
+        alsoBox.hidden = false;
+        alsoBox.innerHTML = '<span class="d-also-label">其他來源：</span>' + other.map((s) => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(SOURCES[s.source] || s.source) + ' <span class="arr">↗</span></a>').join('');
+      } else { alsoBox.hidden = true; alsoBox.innerHTML = ''; }
+    }
     const link = $('dPrimary'), missing = $('dMissing');
     if (e.url) { link.href = e.url; link.hidden = false; missing.hidden = true; } else { link.hidden = true; missing.hidden = false; link.removeAttribute('href'); }
     const a = audioFor(e);

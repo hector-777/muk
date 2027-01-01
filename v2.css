@@ -1028,3 +1028,10 @@ html[data-fs="l"] .cl-title { font-size: 15px; }
   .comp-more { font-size: 12.5px; }
   .comp-next-title { font-size: 21px; }
 }
+
+/* 2027-01-01：跨來源重複合併後，詳情頁列出多個來源 */
+.d-also { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+.d-also[hidden] { display: none; }
+.d-also-label { color: var(--ink-3); }
+.d-also a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.d-also a:hover { color: var(--red-deep); }
