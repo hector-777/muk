@@ -916,7 +916,8 @@
     if (window.PilotOpening && window.PilotOpening.setSound) window.PilotOpening.setSound(state.sfxOn);
   }
   $('btnSound').addEventListener('click', () => { state.sfxOn = !state.sfxOn; syncSound(); });
-  $('btnReplay').addEventListener('click', () => {
+  const replayBtn = $('btnReplay');
+  if (replayBtn) replayBtn.addEventListener('click', () => {
     closeDetail(true); stopAudio();
     syncSound();
     if (window.PilotOpening && window.PilotOpening.replay) window.PilotOpening.replay();
